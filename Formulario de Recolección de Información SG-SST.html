@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario SG-SST | CONSULTORES EN TALENTO SAS S.A.S.</title>
+
+    <style>
+        /* CONFIGURACIÓN GENERAL */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+            font-size: 18px;
+        }
+
+        h2 {
+            color: #002b5c;
+            margin-bottom: 20px;
+        }
+
+        /* HEADER */
+        header {
+            background: #002b5c;
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 20px 50px;
+        }
+
+        header img {
+            width: 90px;
+            margin-right: 20px;
+        }
+
+        header h1 {
+            font-size: 30px;
+        }
+
+        /* MENU DE NAVEGACIÓN */
+        nav {
+            background: #003b7a;
+            text-align: center;
+            padding: 18px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 25px;
+            font-size: 18px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #00c6ff;
+        }
+
+        /* CONTENEDOR PRINCIPAL DEL FORMULARIO */
+        .main-container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .main-title {
+            text-align: center;
+            color: #002b5c;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+
+        /* SECCIONES DEL FORMULARIO */
+        .form-section {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .form-section h3 {
+            color: #002b5c;
+            border-bottom: 2px solid #00c6ff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        /* CAMPOS Y ETIQUETAS */
+        label {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            color: #444;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        select {
+            width: 100%;
+            height: 45px;
+            padding: 10px 15px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: #fafafa;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #003b7a;
+            background-color: #fff;
+            outline: none;
+            box-shadow: 0 0 8px rgba(0, 59, 122, 0.2);
+        }
+
+        /* OBSERVACIONES */
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: #fafafa;
+            resize: vertical;
+        }
+
+        /* GRUPOS DE RADIO Y CHECKBOX */
+        .radio-group, .checkbox-group {
+            margin: 10px 0;
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px dashed #cbd5e1;
+        }
+
+        .radio-group label, .checkbox-group label {
+            display: inline-flex;
+            align-items: center;
+            margin-right: 20px;
+            margin-top: 0;
+            margin-bottom: 5px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .radio-group input, .checkbox-group input {
+            margin-right: 8px;
+            transform: scale(1.2);
+        }
+
+        /* LEY DE DATOS Y ENLACE DE RESPALDO */
+        .ley-datos, .correo-contacto-box {
+            background: #e2e8f0;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 30px;
+            font-size: 15px;
+        }
+
+        .correo-contacto-box {
+            background: #e0f2fe;
+            border-left: 5px solid #00c6ff;
+            text-align: center;
+        }
+
+        .correo-contacto-box a {
+            color: #003b7a;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        
+        .ley-datos h3 {
+            color: #002b5c;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .ley-datos p {
+            font-size: 14px;
+            color: #4a5568;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* BOTÓN ENVIAR */
+        .btn-enviar {
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            margin: 30px auto 0 auto;
+            background: #003b7a;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 59, 122, 0.3);
+        }
+
+        .btn-enviar:hover {
+            background: #00c6ff;
+            color: #002b5c;
+            transform: translateY(-2px);
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+
+            header img {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+
+            nav a {
+                display: block;
+                margin: 10px 0;
+            }
+
+            .form-section {
+                padding: 20px;
+            }
+
+            .radio-group label, .checkbox-group label {
+                display: flex;
+                margin-right: 0;
+                margin-bottom: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <img src="logo.png" alt="Logo">
+        <h1>CONSULTORES EN TALENTO SAS S.A.S.</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="recursos.html">Recursos</a>
+        <a href="contacto.html">Contacto</a>
+    </nav>
+
+    <div class="main-container">
+        <h2 class="main-title">Formulario de Recolección de Información SG-SST</h2>
+
+        <!-- FORMULARIO CONFIGURADO CON FORMSUBMIT HACIA TU CORREO -->
+        <form action="https://formsubmit.co/consultoresentalento@gmail.com" method="POST">
+            
+            <!-- Configuraciones del envío automático -->
+            <input type="hidden" name="_next" value="https://tuweb.com/gracias.html"> <!-- Cambia esto por tu página de éxito si tienes una -->
+            <input type="hidden" name="_subject" value="Nueva Respuesta: Formulario SG-SST">
+            <input type="hidden" name="_template" value="table"> <!-- Hace que el correo te llegue ordenado en una tabla -->
+
+            <!-- INFORMACIÓN GENERAL -->
+            <div class="form-section">
+                <h3>Información General de la Empresa</h3>
+
+                <label>Razón Social *</label>
+                <input type="text" name="Razón Social" required>
+
+                <label>NIT *</label>
+                <input type="text" name="NIT" required>
+
+                <label>Actividad Económica *</label>
+                <input type="text" name="Actividad Económica" required>
+
+                <label>Ciudad *</label>
+                <input type="text" name="Ciudad" required>
+
+                <label>Dirección *</label>
+                <input type="text" name="Dirección" required>
+
+                <label>Correo Corporativo *</label>
+                <input type="email" name="Correo Corporativo" required>
+
+                <label>Teléfono *</label>
+                <input type="text" name="Teléfono Empresa" required>
+            </div>
+
+            <!-- CONTACTO -->
+            <div class="form-section">
+                <h3>Persona de Contacto</h3>
+
+                <label>Nombre Completo *</label>
+                <input type="text" name="Nombre Contacto" required>
+
+                <label>Cargo *</label>
+                <input type="text" name="Cargo Contacto" required>
+
+                <label>Correo Electrónico *</label>
+                <input type="email" name="Email Contacto" required>
+
+                <label>Teléfono *</label>
+                <input type="text" name="Teléfono Contacto" required>
+            </div>
+
+            <!-- ORGANIZACIÓN -->
+            <div class="form-section">
+                <h3>Información Organizacional</h3>
+
+                <label>Número de Trabajadores *</label>
+                <input type="number" name="Número de Trabajadores" required>
+
+                <label>Número de Contratistas</label>
+                <input type="number" name="Número de Contratistas">
+
+                <label>Número de Sedes</label>
+                <input type="number" name="Número de Sedes">
+
+                <label>Nivel de Riesgo *</label>
+                <select name="Nivel de Riesgo" required>
+                    <option value="">Seleccione</option>
+                    <option>I</option>
+                    <option>II</option>
+                    <option>III</option>
+                    <option>IV</option>
+                    <option>V</option>
+                </select>
+            </div>
+
+            <!-- RESPONSABLE SGSST -->
+            <div class="form-section">
+                <h3>Responsable del SG-SST</h3>
+
+                <label>¿Cuenta con una persona responsable del SG-SST?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="Cuenta con Responsable SG-SST" value="Si"> Sí</label>
+                    <label><input type="radio" name="Cuenta con Responsable SG-SST" value="No"> No</label>
+                </div>
+
+                <label>Nombre del Responsable</label>
+                <input type="text" name="Nombre del Responsable">
+
+                <label>Cargo</label>
+                <input type="text" name="Cargo del Responsable">
+
+                <label>Formación Académica</label>
+                <input type="text" name="Formación del Responsable">
+            </div>
+
+            <!-- DOCUMENTACIÓN -->
+            <div class="form-section">
+                <h3>Gestión Documental</h3>
+
+                <label>¿Cuenta con Política SST?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="Tiene Política SST" value="Si"> Sí</label>
+                    <label><input type="radio" name="Tiene Política SST" value="No"> No</label>
+                </div>
+
+                <label>¿Cuenta con Plan Anual de Trabajo?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="Tiene Plan de Trabajo" value="Si"> Sí</label>
+                    <label><input type="radio" name="Tiene Plan de Trabajo" value="No"> No</label>
+                </div>
+
+                <label>¿Cuenta con Matriz Legal?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="Tiene Matriz Legal" value="Si"> Sí</label>
+                    <label><input type="radio" name="Tiene Matriz Legal" value="No"> No</label>
+                </div>
+
+                <label>¿Cuenta con Matriz de Riesgos?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="Tiene Matriz de Riesgos" value="Si"> Sí</label>
+                    <label><input type="radio" name="Tiene Matriz de Riesgos" value="No"> No</label>
+                </div>
+            </div>
+
+            <!-- CAPACITACIÓN -->
+            <div class="form-section">
+                <h3>Capacitación</h3>
+
+                <label>¿Cuenta con programa anual de capacitación?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="Tiene Programa Capacitación" value="Si"> Sí</label>
+                    <label><input type="radio" name="Tiene Programa Capacitación" value="No"> No</label>
+                </div>
+
+                <label>¿Realiza inducción a trabajadores nuevos?</label>
+                <select name="Realiza Inducción">
+                    <option value="">Seleccione</option>
+                    <option>Siempre</option>
+                    <option>Algunas veces</option>
+                    <option>Nunca</option>
+                </select>
+
+                <label>¿Realiza reinducción periódica?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="Realiza Reinducción" value="Si"> Sí</label>
+                    <label><input type="radio" name="Realiza Reinducción" value="No"> No</label>
+                </div>
+            </div>
+
+            <!-- SEGURIDAD SOCIAL -->
+            <div class="form-section">
+                <h3>Seguridad Social</h3>
+                <p style="font-size: 16px; margin-bottom: 10px; color: #555;">Seleccione las afiliaciones existentes:</p>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="Afiliación_Salud" value="Si"> Salud</label>
+                    <label><input type="checkbox" name="Afiliación_Pensión" value="Si"> Pensión</label>
+                    <label><input type="checkbox" name="Afiliación_ARL" value="Si"> ARL</label>
+                    <label><input type="checkbox" name="Afiliación_CajaCompensación" value="Si"> Caja de Compensación</label>
+                </div>
+            </div>
+
+            <!-- SALUD OCUPACIONAL -->
+            <div class="form-section">
+                <h3>Salud Ocupacional</h3>
+                <p style="font-size: 16px; margin-bottom: 10px; color: #555;">¿Qué exámenes ocupacionales realiza?</p>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="Examen_Ingreso" value="Si"> Ingreso</label>
+                    <label><input type="checkbox" name="Examen_Periódicos" value="Si"> Periódicos</label>
+                    <label><input type="checkbox" name="Examen_Retiro" value="Si"> Retiro</label>
+                </div>
+
+                <label>¿Existen trabajadores con restricciones médicas?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="Tiene Restricciones Médicas" value="Si"> Sí</label>
+                    <label><input type="radio" name="Tiene Restricciones Médicas" value="No"> No</label>
+                </div>
+            </div>
+
+            <!-- EMERGENCIAS -->
+            <div class="form-section">
+                <h3>Emergencias</h3>
+
+                <label>¿Cuenta con Plan de Emergencias?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="Tiene Plan Emergencias" value="Si"> Sí</label>
+                    <label><input type="radio" name="Tiene Plan Emergencias" value="No"> No</label>
+                </div>
+
+                <label>¿Cuenta con Brigada de Emergencias?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="Tiene Brigada Emergencias" value="Si"> Sí</label>
+                    <label><input type="radio" name="Tiene Brigada Emergencias" value="No"> No</label>
+                </div>
+
+                <label>¿Realiza simulacros?</label>
+                <select name="Frecuencia Simulacros">
+                    <option value="">Seleccione</option>
+                    <option>Anualmente</option>
+                    <option>Ocasionalmente</option>
+                    <option>Nunca</option>
+                </select>
+            </div>
+
+            <!-- SERVICIOS -->
+            <div class="form-section">
+                <h3>Servicios de Interés</h3>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="Interés_Implementacion" value="Si"> Implementación SG-SST</label>
+                    <label><input type="checkbox" name="Interés_Actualizacion" value="Si"> Actualización SG-SST</label>
+                    <label><input type="checkbox" name="Interés_Auditoria" value="Si"> Auditoría Interna</label>
+                    <label><input type="checkbox" name="Interés_Capacitacion" value="Si"> Capacitación</label>
+                    <label><input type="checkbox" name="Interés_PlanEmergencias" value="Si"> Plan de Emergencias</label>
+                    <label><input type="checkbox" name="Interés_MatrizRiesgos" value="Si"> Matriz de Riesgos</label>
+                    <label><input type="checkbox" name="Interés_Investigacion" value="Si"> Investigación de Accidentes</label>
+                    <label><input type="checkbox" name="Interés_COPASST" value="Si"> COPASST</label>
+                    <label><input type="checkbox" name="Interés_Convivencia" value="Si"> Comité de Convivencia</label>
+                </div>
+            </div>
+
+            <!-- OBSERVACIONES -->
+            <div class="form-section">
+                <h3>Observaciones Adicionales</h3>
+                <textarea name="Observaciones Adicionales" placeholder="Describa aquí cualquier información adicional que considere relevante para la gestión del SG-SST de su empresa."></textarea>
+            </div>
+
+            <!-- LEY DE DATOS -->
+            <div class="ley-datos">
+                <h3>Autorización para el Tratamiento de Datos Personales</h3>
+                <p>
+                    De conformidad con la Ley 1581 de 2012 y demás normas complementarias,
+                    autorizo a CONSULTORES EN TALENTO SAS S.A.S. para recolectar,
+                    almacenar, usar y tratar la información suministrada mediante este
+                    formulario con fines de contacto, análisis, asesoría y prestación de
+                    servicios relacionados con Seguridad y Salud en el Trabajo.
+                </p>
+                <label style="font-weight: 500; font-size: 15px;">
+                    <input type="checkbox" required style="margin-right: 8px; transform: scale(1.1);">
+                    He leído y acepto la Política de Tratamiento de Datos Personales.
+                </label>
+            </div>
+
+            <!-- ENLACE DE TEXTO SOLICITADO -->
+            <div class="correo-contacto-box">
+                 <p>📧 <a href="https://mail.google.com/mail/?view=cm&fs=1&to=consultoresentalento@gmail.com" target="_blank" rel="noopener noreferrer">consultoresentalento@gmail.com</a></p>
+            </div>
+
+            <button type="submit" class="btn-enviar">
+                Enviar Información
+            </button>
+        </form>
+    </div>
+
+</body>
+</html>
